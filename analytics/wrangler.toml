@@ -2,9 +2,12 @@ name = "orbital-slingshot-analytics"
 main = "worker.mjs"
 compatibility_date = "2026-12-01"
 workers_dev = true
-[observability]
+[observability.logs]
+enabled = true
+invocation_logs = false
+[observability.traces]
 enabled = false
 [[d1_databases]]
 binding = "DB"
 database_name = "orbital-slingshot-analytics"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "8ea63625-e3ea-4248-953a-082a12ff2ba7"

@@ -1,10 +1,12 @@
 const SITE='https://npsdesigns.github.io';
+const DASH='https://orbital-slingshot-developer.prosperousgeranium5.chatgpt.site';
+const origins=new Set([SITE,DASH]);
 const events=new Set(['play_visit','run_start','level_start','shot','miss','level_exit','level_win','stars','score','play_seconds','gameover','campaign_complete']);
 const modes=new Set(['all','campaign','practice','daily','endless']);
 const reasons=new Set(['','planet','blackhole','asteroid','offscreen','abort','switch','restart','title','gameover','skip','page_exit']);
 const devices=new Set(['touch','non-touch']);
 function headers(req) {
-  return {'Access-Control-Allow-Origin':SITE,'Access-Control-Allow-Methods':'GET, POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type, Authorization','Cache-Control':'no-store','Vary':'Origin','X-Content-Type-Options':'nosniff'};
+  return {'Access-Control-Allow-Origin':origins.has(req.headers.get('Origin'))?req.headers.get('Origin'):SITE,'Access-Control-Allow-Methods':'GET, POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type, Authorization','Cache-Control':'no-store','Vary':'Origin','X-Content-Type-Options':'nosniff'};
 }
 function response(req,body,status=200){return new Response(JSON.stringify(body),{status,headers:{...headers(req),'Content-Type':'application/json'}});}
 async function authorized(req,env){
@@ -24,9 +26,9 @@ function valid(r){
 }
 export default {async fetch(req,env){
   const url=new URL(req.url),origin=req.headers.get('Origin');
-  if(origin&&origin!==SITE)return response(req,{error:'Origin rejected'},403);
+  if(origin&&!origins.has(origin))return response(req,{error:'Origin rejected'},403);
   if(req.method==='OPTIONS')return new Response(null,{status:204,headers:headers(req)});
-  if(url.pathname==='/health'&&req.method==='GET')return response(req,{ok:true});
+  if(url.pathname==='/health'&&req.method==='GET'){try{await env.DB.prepare('SELECT 1 FROM gameplay LIMIT 1').all();return response(req,{ok:true,database:true,dashboardConfigured:typeof env.DASHBOARD_TOKEN==='string'&&env.DASHBOARD_TOKEN.length>=32});}catch{return response(req,{error:'Storage unavailable'},503);}}
   if(url.pathname==='/collect'&&req.method==='POST'){
     if(origin!==SITE)return response(req,{error:'Origin required'},403);
     const length=Number(req.headers.get('Content-Length')||'0');
