@@ -473,6 +473,7 @@
         <button class="arcade-btn arcade-btn-half" id="titleSettingsBtn">⚙ Settings</button>
       </div>
     </div>
+    <div style="font-size:11px;color:#aab8cc;text-align:center;">Anonymous gameplay stats · manage in Settings</div>
     <div class="credit-blink">TAP ANYWHERE TO POWER ON AUDIO</div>
   </div>
 
@@ -601,9 +602,9 @@
         <button class="toggle-btn off" id="reducedMotionToggle">OFF</button>
       </div>
       <div class="setting-row" style="flex-wrap:wrap;">
-        <span>OPTIONAL PLAYTEST STATS</span>
-        <button class="toggle-btn off" id="analyticsToggle" aria-pressed="false">OFF</button>
-        <p id="analyticsNote" style="font-size:11px;color:#aab8cc;line-height:1.4;width:100%;">Adults: optionally share anonymous gameplay totals for this visit. No names, accounts, cookies, location, or player IDs are collected by game analytics.</p>
+        <span>ANONYMOUS GAMEPLAY STATS</span>
+        <button class="toggle-btn" id="analyticsToggle" aria-pressed="true">ON</button>
+        <p id="analyticsNote" style="font-size:11px;color:#aab8cc;line-height:1.4;width:100%;">Shared gameplay totals help improve the game. No names, accounts, cookies, location, or player IDs are collected by game analytics. Turn off anytime.</p>
       </div>
       <div class="btn-row" style="margin-top:16px;">
         <button class="arcade-btn primary" id="closeSettingsBtn">Done</button>
@@ -614,7 +615,7 @@
   <div id="toast">RESULTS COPIED TO CLIPBOARD!</div>
 
   <script src="analytics-config.js"></script>
-  <script src="analytics.js"></script>
+  <script src="analytics.js?v=2"></script>
   <script>
   (() => {
     const canvas = document.getElementById('game');
@@ -2130,11 +2131,12 @@
     function syncSettingsUI() {
       const s = saveData.settings;
       const aBtn = document.getElementById('analyticsToggle');
-      aBtn.disabled = !metrics.configured;
+      aBtn.disabled = !metrics.configured || !!metrics.privacySignal;
       aBtn.textContent = metrics.enabled ? 'ON' : 'OFF';
       aBtn.classList.toggle('off', !metrics.enabled);
       aBtn.setAttribute('aria-pressed', String(metrics.enabled));
       if (!metrics.configured) document.getElementById('analyticsNote').textContent = 'Playtest analytics are not connected.';
+      else if (metrics.privacySignal) document.getElementById('analyticsNote').textContent = 'Analytics are off because your browser requests privacy.';
       const mBtn = document.getElementById('musicToggle');
       mBtn.textContent = s.musicOn ? 'ON' : 'OFF';
       mBtn.classList.toggle('off', !s.musicOn);
@@ -2261,7 +2263,6 @@
     // Settings controls
     document.getElementById('analyticsToggle').addEventListener('click', () => {
       if (!metrics.configured) return;
-      if (!metrics.enabled && !window.confirm('Adults only: share anonymous gameplay totals for this visit? This is optional, and you can turn it off at any time.')) return;
       metrics.enable(!metrics.enabled);
       if (metrics.enabled && screenMode === 'PLAYING' && state !== 'WON' && state !== 'GAMEOVER') { metrics.run(metricMode()); metrics.level(metricMode(), metricLevel()); }
       syncSettingsUI();

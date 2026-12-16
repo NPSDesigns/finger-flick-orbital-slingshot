@@ -15,10 +15,10 @@ The game and developer.html remain on GitHub Pages. The dashboard loads only agg
 4. Run npx wrangler deploy. Copy the HTTPS Worker origin (no trailing slash).
 5. Generate a random private token of at least 32 characters (for example, openssl rand -hex 32). Run npx wrangler secret put DASHBOARD_TOKEN and enter the token when prompted. Keep it in your password manager; never put it in GitHub or chat.
 6. Set window.ORBITAL_ANALYTICS_ENDPOINT in analytics-config.js to the Worker origin, commit the change, and let GitHub Pages deploy.
-7. Open developer.html from the live GitHub Pages site, enter the Worker URL and private token, and Connect. Check that it shows zero visits. In the game, open Settings, opt in to optional playtest stats, and start a level. Refresh the dashboard after 10 seconds.
+7. Open developer.html from the live GitHub Pages site, enter the Worker URL and private token, and Connect. Check that it shows zero visits. In the game, start a level (analytics are enabled by default unless disabled by the player or browser). Refresh the dashboard after 10 seconds.
 
 ## Privacy and limitations
-- Opt-in per loaded page, intended for adult playtesters. No advertising or tracking cookies, stable identifiers, email, name, geolocation, or user agent is added to the payload. The hosting provider necessarily processes network requests; disable Worker invocation logs and review provider retention and applicable requirements before collecting data from children.
+- Gameplay statistics are enabled by default. Players can disable collection in Settings; this stores only a local opt-out preference. Global Privacy Control and Do Not Track are respected. No advertising or tracking cookies, stable identifiers, email, name, geolocation, or user agent is added to the payload. The hosting provider necessarily processes network requests; Worker invocation logs must remain disabled. Review provider retention and applicable privacy requirements, especially for games played by children.
 - Only daily aggregate rows are retained in D1. No raw event logs or player histories are stored by the app.
 - Visits are not unique people. Reliability is best-effort, particularly for close/navigation, network failure, and blocked requests. No retries on ambiguous writes to avoid double counts.
 - The dashboard data endpoint checks a secret bearer token; the UI itself and the public collector URL are not secrets.
