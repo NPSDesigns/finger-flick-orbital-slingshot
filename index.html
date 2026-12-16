@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#04060f" />
-  <title>ORBITAL SLINGSHOT — 1987 Arcade Edition</title>
+  <title>ORBITAL SLINGSHOT — Pack 280 St. Louis Edition</title>
   <style>
     :root {
       --neon-cyan: #00f0ff;
@@ -84,10 +84,23 @@
     }
     #titleScreen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
 
-    .arcade-header {
-      font-size: 11px; letter-spacing: 3px; color: var(--neon-gold);
-      text-shadow: 0 0 10px rgba(255, 212, 59, 0.6);
-      margin-bottom: 10px; text-transform: uppercase;
+    .stl-crest {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      margin-bottom: 8px;
+    }
+    .pack-badge {
+      font-size: 11px; font-weight: 800; letter-spacing: 2px;
+      color: #fef08a;
+      background: linear-gradient(90deg, rgba(185, 28, 28, 0.72), rgba(30, 64, 175, 0.78));
+      border: 1px solid var(--neon-gold);
+      padding: 4px 12px; border-radius: 999px;
+      box-shadow: 0 0 12px rgba(255, 212, 59, 0.32);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .stl-fleur-svg {
+      width: 24px; height: 24px; flex-shrink: 0;
+      filter: drop-shadow(0 0 8px rgba(255, 212, 59, 0.8));
     }
 
     .logo-wrap {
@@ -133,8 +146,8 @@
     }
 
     .tagline {
-      font-size: 11px; letter-spacing: 2.5px; color: #94a3b8;
-      margin-bottom: 18px; text-transform: uppercase;
+      font-size: 11px; letter-spacing: 2.3px; color: #94a3b8;
+      margin-bottom: 16px; text-transform: uppercase;
     }
 
     .title-stats {
@@ -187,7 +200,7 @@
     .arcade-btn-half { flex: 1; padding: 10px 10px; font-size: 12px; }
 
     .credit-blink {
-      margin-top: 18px;
+      margin-top: 16px;
       font-size: 11px; letter-spacing: 2px; color: var(--neon-cyan);
       animation: blink 1.1s steps(2, start) infinite;
     }
@@ -432,15 +445,23 @@
   <div id="crtOverlay"></div>
   <div id="crtBoot"><div id="crtBeam"></div></div>
 
-  <!-- 1. RETRO ARCADE LAUNCH SCREEN -->
+  <!-- 1. RETRO ARCADE LAUNCH SCREEN (PACK 280 ST. LOUIS EDITION) -->
   <div id="titleScreen">
-    <div class="arcade-header">★ INSERT COIN • 1 PLAYER ★</div>
+    <div class="stl-crest">
+      <svg class="stl-fleur-svg" viewBox="0 0 64 64" aria-hidden="true">
+        <path fill="#ffd43b" stroke="#fff7cc" stroke-width="2" d="M32 4 C26 14 25 26 28 36 L36 36 C39 26 38 14 32 4 Z M36 35 C42 22 55 20 56 30 C57 36 51 40 46 37 C49 34 49 30 46 29 C42 29 39 33 38 38 Z M28 35 C22 22 9 20 8 30 C7 36 13 40 18 37 C15 34 15 30 18 29 C22 29 25 33 26 38 Z M18 38 H46 V44 H18 Z M27 44 L23 58 L32 53 L41 58 L37 44 Z"/>
+      </svg>
+      <div class="pack-badge">SCOUTS PACK 280 • ST. LOUIS</div>
+      <svg class="stl-fleur-svg" viewBox="0 0 64 64" aria-hidden="true">
+        <path fill="#ffd43b" stroke="#fff7cc" stroke-width="2" d="M32 4 C26 14 25 26 28 36 L36 36 C39 26 38 14 32 4 Z M36 35 C42 22 55 20 56 30 C57 36 51 40 46 37 C49 34 49 30 46 29 C42 29 39 33 38 38 Z M28 35 C22 22 9 20 8 30 C7 36 13 40 18 37 C15 34 15 30 18 29 C22 29 25 33 26 38 Z M18 38 H46 V44 H18 Z M27 44 L23 58 L32 53 L41 58 L37 44 Z"/>
+      </svg>
+    </div>
     <div class="logo-wrap">
       <div class="logo-top">ORBITAL</div>
       <div class="logo-bottom">SLINGSHOT</div>
       <div class="logo-stripe"></div>
     </div>
-    <div class="tagline">1987 GRAVITY INTERCEPTOR ARCADE</div>
+    <div class="tagline">GATEWAY TO THE GALAXY • STL EDITION</div>
     <div class="title-stats" id="titleStarsTotal">CAMPAIGN STARS: 0 / 30</div>
 
     <div class="menu-stack">
@@ -478,8 +499,8 @@
   <!-- ANIMATED SECTOR INTRO -->
   <div id="sectorIntro">
     <div id="sectorIntroNum">SECTOR 01</div>
-    <div id="sectorIntroName">GRAVITY CURVE</div>
-    <div id="sectorIntroSub">PAR 1 • GRAVITY ASSIST ENGAGED</div>
+    <div id="sectorIntroName">THE RIVERFRONT</div>
+    <div id="sectorIntroSub">PAR 1 • GATEWAY ARCH GRAVITY</div>
   </div>
 
   <!-- WORKER LOADING OVERLAY -->
@@ -504,7 +525,7 @@
   <div class="overlay" id="victoryModal">
     <div class="modal-box">
       <div class="modal-title victory">GALAXY LIBERATED!</div>
-      <div class="modal-sub">All 10 Sectors Intercepted — Elite Orbital Pilot Status Achieved!</div>
+      <div class="modal-sub">All 10 St. Louis Sectors Cleared — Pack 280 Elite Orbital Pilot!</div>
       <div class="vic-grid">
         <div class="vic-stat">
           <div class="vic-label">TOTAL STARS</div>
@@ -535,7 +556,7 @@
   <div class="overlay" id="sectorModal">
     <div class="modal-box">
       <div class="modal-title">SECTOR PRACTICE</div>
-      <div class="modal-sub" id="sectorSummarySub">Practice any sector to improve star ratings</div>
+      <div class="modal-sub" id="sectorSummarySub">Practice any St. Louis sector to improve star ratings</div>
       <div id="sectorGrid"></div>
       <button class="arcade-btn" id="closeSectorsBtn" style="width:100%;">Close</button>
     </div>
@@ -1000,23 +1021,23 @@
     }
 
     // =========================================================================
-    // 4. EXPANDED 10-SECTOR CAMPAIGN (240 Hz Solver-Verified)
+    // 4. EXPANDED 10-SECTOR ST. LOUIS CAMPAIGN (240 Hz Solver-Verified)
     // =========================================================================
     const CAMPAIGN = [
       {
-        name: "Gravity Curve",
-        focus: "Basic Aiming & Gravity",
+        name: "The Riverfront",
+        focus: "Gateway Arch Gravity",
         par: 1,
         ship: { x: 210, y: 0.80 },
         alien: { x: 210, y: 0.16, r: 22 },
         planets: [
-          { x: 152, y: 0.48, r: 34, mass: 18000, color: '#3b82f6', ring: '#60a5fa', type: 'planet', style: 'terran' }
+          { x: 152, y: 0.48, r: 34, mass: 18000, color: '#2563eb', ring: '#60a5fa', type: 'planet', style: 'stl_earth' }
         ],
         asteroids: []
       },
       {
-        name: "Figure Eight",
-        focus: "Multiple Gravity Wells",
+        name: "Forest Park",
+        focus: "Twin Basins Orbit",
         par: 2,
         ship: { x: 85, y: 0.81 },
         alien: { x: 335, y: 0.16, r: 22 },
@@ -1027,8 +1048,8 @@
         asteroids: []
       },
       {
-        name: "Asteroid Belt",
-        focus: "Obstacle Avoidance",
+        name: "The Delmar Loop",
+        focus: "Neon Asteroid Belt",
         par: 2,
         ship: { x: 210, y: 0.82 },
         alien: { x: 210, y: 0.15, r: 21 },
@@ -1043,8 +1064,8 @@
         ]
       },
       {
-        name: "Jupiter Well",
-        focus: "Controlled Attraction",
+        name: "The Hill",
+        focus: "Giant Gravity Well",
         par: 2,
         ship: { x: 94, y: 0.80 },
         alien: { x: 125, y: 0.17, r: 21 },
@@ -1057,8 +1078,8 @@
         ]
       },
       {
-        name: "Triple Slingshot",
-        focus: "Multi-Planet Trajectories",
+        name: "Soulard",
+        focus: "Mardi Gras Slingshot",
         par: 3,
         ship: { x: 210, y: 0.83 },
         alien: { x: 210, y: 0.14, r: 21 },
@@ -1073,8 +1094,8 @@
         ]
       },
       {
-        name: "Event Horizon",
-        focus: "Black Hole Introduction",
+        name: "The Confluence",
+        focus: "Black Hole Vortex",
         par: 3,
         ship: { x: 85, y: 0.82 },
         alien: { x: 330, y: 0.16, r: 20 },
@@ -1088,7 +1109,7 @@
         ]
       },
       {
-        name: "The Gauntlet",
+        name: "Tower Grove",
         focus: "Narrow Flight Paths",
         par: 3,
         ship: { x: 80, y: 0.83 },
@@ -1106,7 +1127,7 @@
         ]
       },
       {
-        name: "Gravity Trap",
+        name: "Dogtown",
         focus: "Low-Power Precision",
         par: 3,
         ship: { x: 85, y: 0.81 },
@@ -1124,8 +1145,8 @@
         ]
       },
       {
-        name: "Binary Chaos",
-        focus: "Interacting Gravity Wells",
+        name: "Lafayette Square",
+        focus: "Binary Chaos",
         par: 3,
         ship: { x: 210, y: 0.84 },
         alien: { x: 210, y: 0.15, r: 20 },
@@ -1143,15 +1164,15 @@
         ]
       },
       {
-        name: "Final Contact",
-        focus: "Ultimate Gravity Challenge",
+        name: "Downtown STL",
+        focus: "Pack 280 Final Contact",
         par: 3,
         ship: { x: 210, y: 0.84 },
         alien: { x: 210, y: 0.15, r: 20 },
         planets: [
           { x: 135, y: 0.58, r: 26, mass: 66000, color: '#f97316', ring: '#fdba74', type: 'planet', style: 'mars' },
           { x: 295, y: 0.46, r: 22, mass: 115000, color: '#000000', ring: '#c084fc', type: 'blackhole', style: 'blackhole' },
-          { x: 130, y: 0.30, r: 28, mass: 72000, color: '#10b981', ring: '#6ee7b7', type: 'planet', style: 'jungle' }
+          { x: 130, y: 0.30, r: 28, mass: 72000, color: '#2563eb', ring: '#60a5fa', type: 'planet', style: 'stl_earth' }
         ],
         asteroids: [
           { x: 210, y: 0.55, r: 16 },
@@ -1174,6 +1195,7 @@
       const MAX_PULL = ${MAX_PULL};
       const POWER_MULT = ${POWER_MULT};
       const PALETTE = [
+        { color: '#2563eb', ring: '#60a5fa', style: 'stl_earth' },
         { color: '#3b82f6', ring: '#60a5fa', style: 'terran' },
         { color: '#f97316', ring: '#fdba74', style: 'mars' },
         { color: '#8b5cf6', ring: '#c4b5fd', style: 'neptune' },
@@ -1317,7 +1339,7 @@
 
         return {
           name: 'Deep Space',
-          focus: hasBH ? 'Singularity Anomaly' : 'Uncharted Orbit',
+          focus: hasBH ? 'Confluence Anomaly' : 'Uncharted Orbit',
           par: 1,
           ship: { x: shipX, y: 0.81 },
           alien: { x: alienX, y: 0.15, r: 21 },
@@ -1336,11 +1358,11 @@
         return {
           def: {
             name: 'Deep Space',
-            focus: 'Orbital Slingshot',
+            focus: 'Gateway Slingshot',
             par: 1,
             ship: { x: 210, y: 0.81 },
             alien: { x: 210, y: 0.15, r: 21 },
-            planets: [{ x: 145, y: 0.48, r: 34, mass: 26000, color: '#3b82f6', ring: '#60a5fa', type: 'planet', style: 'terran' }],
+            planets: [{ x: 145, y: 0.48, r: 34, mass: 26000, color: '#2563eb', ring: '#60a5fa', type: 'planet', style: 'stl_earth' }],
             asteroids: []
           },
           usedSeed: candidateSeed
@@ -1400,7 +1422,7 @@
           par: 1,
           ship: { x: 210, y: 0.81 },
           alien: { x: 210, y: 0.15, r: 21 },
-          planets: [{ x: 148, y: 0.48, r: 34, mass: 26000, color: '#3b82f6', ring: '#60a5fa', type: 'planet', style: 'terran' }],
+          planets: [{ x: 148, y: 0.48, r: 34, mass: 26000, color: '#2563eb', ring: '#60a5fa', type: 'planet', style: 'stl_earth' }],
           asteroids: []
         },
         usedSeed: baseSeed
@@ -1408,7 +1430,7 @@
     }
 
     // =========================================================================
-    // 6. VIEWPORT, PRE-BAKED PLANETS, ASTEROID SHAPES & LAYERED SPACE
+    // 6. VIEWPORT, PRE-BAKED PLANETS, ST. LOUIS LANDMARKS & LAYERED SPACE
     // =========================================================================
     let W = 0, H = 0, scale = 1, offsetX = 0, offsetY = 0, dpr = 1;
     let nebulaCanvas = null;
@@ -1492,8 +1514,8 @@
           c.ellipse(cx + R * 0.22, cy + R * 0.18, R * 0.26, R * 0.15, -0.1, 0, Math.PI * 2);
           c.fill();
         }
-      } else if (st === 'terran' || st === 'jungle') {
-        c.fillStyle = st === 'jungle' ? 'rgba(5, 150, 105, 0.65)' : 'rgba(34, 197, 94, 0.55)';
+      } else if (st === 'terran' || st === 'stl_earth' || st === 'jungle') {
+        c.fillStyle = st === 'jungle' ? 'rgba(5, 150, 105, 0.65)' : 'rgba(34, 197, 94, 0.58)';
         const blobs = [[-0.35, -0.15, 0.42], [0.28, 0.25, 0.36], [0.15, -0.45, 0.28], [-0.2, 0.45, 0.3]];
         blobs.forEach(([bx, by, br]) => {
           c.beginPath();
@@ -1573,6 +1595,116 @@
       return { ...a, py: a.y * VIRT_H, verts, craters, rot: nextR() * 6.28, rotSpd: (nextR() - 0.5) * 0.35 };
     }
 
+    // Gleaming metallic Gateway Arch mounted on top of Earth (visual landmark)
+    function drawGatewayArch(ctx, px, py, r) {
+      const baseY = py - r * 0.92;
+      const wOuter = r * 0.44;
+      const wInner = r * 0.31;
+      const apexY = py - r - r * 0.66;
+
+      ctx.save();
+      const archGlow = ctx.createRadialGradient(px, baseY - r * 0.28, 2, px, baseY - r * 0.28, r * 0.72);
+      archGlow.addColorStop(0, 'rgba(0, 240, 255, 0.34)');
+      archGlow.addColorStop(1, 'transparent');
+      ctx.fillStyle = archGlow;
+      ctx.beginPath();
+      ctx.arc(px, baseY - r * 0.28, r * 0.72, 0, Math.PI * 2);
+      ctx.fill();
+
+      const chrome = ctx.createLinearGradient(px - wOuter, apexY, px + wOuter, baseY);
+      chrome.addColorStop(0, '#cbd5e1');
+      chrome.addColorStop(0.35, '#ffffff');
+      chrome.addColorStop(0.6, '#94a3b8');
+      chrome.addColorStop(1, '#f8fafc');
+
+      ctx.beginPath();
+      ctx.moveTo(px - wOuter, baseY);
+      ctx.bezierCurveTo(px - wOuter * 0.68, apexY - r * 0.04, px + wOuter * 0.68, apexY - r * 0.04, px + wOuter, baseY);
+      ctx.lineTo(px + wInner, baseY);
+      ctx.bezierCurveTo(px + wInner * 0.64, apexY + r * 0.14, px - wInner * 0.64, apexY + r * 0.14, px - wInner, baseY);
+      ctx.closePath();
+      ctx.fillStyle = chrome;
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 0.9;
+      ctx.stroke();
+
+      // Tiny St. Louis skyline glow dots along Earth's top rim under the Arch
+      ctx.fillStyle = '#ffd43b';
+      for (let i = -2; i <= 2; i++) {
+        ctx.fillRect(px + i * (r * 0.11) - 1, baseY - 1.5, 2, 2);
+      }
+
+      // Animated sun glint at the Arch apex
+      const glint = saveData.settings.reducedMotion ? 0.75 : (0.45 + 0.55 * Math.sin(globalTime * 4.2));
+      ctx.fillStyle = `rgba(255, 255, 255, ${glint})`;
+      ctx.beginPath();
+      ctx.arc(px, apexY + r * 0.04, 1.8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Crisp vector Fleur-de-Lis (St. Louis Flag launchpad & space watermark)
+    function drawFleurDeLis(ctx, x, y, s, fill, alpha = 1) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(s / 32, s / 32);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = fill;
+
+      ctx.beginPath();
+      ctx.moveTo(0, -28);
+      ctx.bezierCurveTo(-7, -16, -7, -2, -4, 6);
+      ctx.lineTo(4, 6);
+      ctx.bezierCurveTo(7, -2, 7, -16, 0, -28);
+      ctx.closePath();
+      ctx.fill();
+
+      for (const dir of [-1, 1]) {
+        ctx.beginPath();
+        ctx.moveTo(dir * 4, 5);
+        ctx.bezierCurveTo(dir * 10, -10, dir * 24, -12, dir * 25, -1);
+        ctx.bezierCurveTo(dir * 26, 6, dir * 19, 10, dir * 14, 7);
+        ctx.bezierCurveTo(dir * 18, 4, dir * 18, -1, dir * 14, -2);
+        ctx.bezierCurveTo(dir * 10, -2, dir * 7, 3, dir * 6, 8);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      ctx.fillRect(-14, 6, 28, 5);
+      ctx.beginPath();
+      ctx.moveTo(-5, 11);
+      ctx.lineTo(-10, 26);
+      ctx.lineTo(0, 20);
+      ctx.lineTo(10, 26);
+      ctx.lineTo(5, 11);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    // St. Louis Flag-inspired Pack 280 Launchpad Medallion
+    function drawStlLaunchpad(ctx, x, y) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(239, 68, 68, 0.55)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(x, y, 22, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.fillStyle = 'rgba(30, 58, 138, 0.42)';
+      ctx.strokeStyle = 'rgba(255, 212, 59, 0.72)';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.arc(x, y, 16, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      drawFleurDeLis(ctx, x, y + 1, 12, '#ffd43b', 0.72);
+      ctx.restore();
+    }
+
     // =========================================================================
     // 7. SHARED FIXED-TIMESTEP PHYSICS KERNEL (240 Hz)
     // =========================================================================
@@ -1601,9 +1733,9 @@
     let screenMode = 'TITLE'; // 'TITLE' | 'PLAYING'
     let paused = false;
     let mode = 'campaign'; // 'campaign' | 'daily' | 'endless'
-    let isPractice = false; // true when entered via Sector Practice; false during a Full Campaign run
+    let isPractice = false;
     let levelIdx = 0;
-    let campaignRunCleared = new Set(); // Tracks sectors 0..9 cleared in the active Full Campaign run
+    let campaignRunCleared = new Set();
     let campaignRunShots = 0;
 
     let endlessSeed = Date.now() >>> 0;
@@ -1897,7 +2029,7 @@
     }
 
     // =========================================================================
-    // 9. SHAREABLE RESULTS SUMMARY (Includes Live Game URL)
+    // 9. SHAREABLE RESULTS SUMMARY (Pack 280 STL + Live Game URL)
     // =========================================================================
     function getGameUrl() {
       try {
@@ -1918,28 +2050,28 @@
           const sec = CAMPAIGN[levelIdx];
           const rec = saveData.campaign[levelIdx];
           const st = rec ? renderStars(rec.stars) : '☆☆☆';
-          return `🚀 ORBITAL SLINGSHOT — Sector ${levelIdx + 1}: ${sec.name}\n${st} | Score: ${score} | Shots: ${shots}${challengeLine}`;
+          return `⚜️ PACK 280 • ORBITAL SLINGSHOT (STL) — Sector ${levelIdx + 1}: ${sec.name}\n${st} | Score: ${score} | Shots: ${shots}${challengeLine}`;
         }
         const starLine = CAMPAIGN.map((_, i) => {
           const s = saveData.campaign[i] ? saveData.campaign[i].stars : 0;
           return s === 3 ? '🟨' : (s === 2 ? '🟦' : (s === 1 ? '🟪' : '⬛'));
         }).join('');
-        return `🚀 ORBITAL SLINGSHOT — Campaign Cleared!\n★ ${getTotalCampaignStars()}/30 Stars | ${campaignRunCleared.size}/10 Sectors\n🎯 Score: ${score} | Shots: ${campaignRunShots}\n${starLine}${challengeLine}`;
+        return `⚜️ PACK 280 • ORBITAL SLINGSHOT (STL) — Campaign Cleared!\n★ ${getTotalCampaignStars()}/30 Stars | ${campaignRunCleared.size}/10 Sectors\n🎯 Score: ${score} | Shots: ${campaignRunShots}\n${starLine}${challengeLine}`;
       }
       if (mode === 'daily') {
         const key = getTodayKey();
         const rec = saveData.daily[key];
         const st = rec ? renderStars(rec.stars) : '☆☆☆';
-        return `🚀 ORBITAL SLINGSHOT — Daily ${key}\n${st} | Score: ${score} | Shots: ${shots}${challengeLine}`;
+        return `⚜️ PACK 280 • ORBITAL SLINGSHOT (STL) — Daily ${key}\n${st} | Score: ${score} | Shots: ${shots}${challengeLine}`;
       }
-      return `🚀 ORBITAL SLINGSHOT — Endless Mode\n🌌 Galaxies Cleared: ${endlessStreak} | Score: ${score} (Best: ${saveData.endlessBest || 0})${challengeLine}`;
+      return `⚜️ PACK 280 • ORBITAL SLINGSHOT (STL) — Endless Mode\n🌌 Galaxies Cleared: ${endlessStreak} | Score: ${score} (Best: ${saveData.endlessBest || 0})${challengeLine}`;
     }
 
     async function shareResults() {
       const text = buildShareText();
       if (navigator.share) {
         try {
-          await navigator.share({ title: 'Orbital Slingshot', text });
+          await navigator.share({ title: 'Orbital Slingshot — Pack 280 STL', text });
           return;
         } catch (_) {}
       }
@@ -1960,7 +2092,7 @@
       const inFullRun = screenMode === 'PLAYING' && mode === 'campaign' && !isPractice;
       document.getElementById('sectorSummarySub').textContent = inFullRun
         ? `Stars: ${getTotalCampaignStars()}/30 • Selecting a sector enters Practice Mode`
-        : `Stars: ${getTotalCampaignStars()}/30 • Practice any sector to improve ratings`;
+        : `Stars: ${getTotalCampaignStars()}/30 • Practice any St. Louis sector`;
 
       CAMPAIGN.forEach((sec, idx) => {
         const rec = saveData.campaign[idx];
@@ -1973,7 +2105,6 @@
         `;
         card.addEventListener('click', () => {
           playSfx(660, 'square', 0.08, 880, 0.14);
-          // Always launches in Sector Practice mode (never bypasses Full Campaign progression)
           enterGameplay('campaign', idx, true);
         });
         grid.appendChild(card);
@@ -2036,7 +2167,7 @@
       }
     });
 
-    // Pause menu (fixes Endless flying-probe exploit)
+    // Pause menu (Endless flying-probe abort consumes a probe)
     function togglePause(forceVal = null) {
       if (screenMode !== 'PLAYING' || state === 'WON' || state === 'GAMEOVER') return;
       paused = forceVal !== null ? forceVal : !paused;
@@ -2068,10 +2199,8 @@
 
       if (mode === 'endless') {
         if (state === 'FLYING') {
-          // Abandoning a flying probe through Pause consumes that probe
           resetShip(true);
         } else {
-          // Cleanly restart the entire Endless run from Galaxy #1
           endlessStreak = 0;
           endlessProbes = ENDLESS_START_PROBES;
           endlessSkipsLeft = 1;
@@ -2341,7 +2470,10 @@
             ship.closePasses.add(i);
             slowMoTimer = 0.68;
             haptic([15, 22, 28]);
-            spawnFloatingText(ship.x, ship.y - 16, p.type === 'blackhole' ? 'SINGULARITY +300!' : 'SLINGSHOT +300!', '#ffd43b');
+            const bonusTag = p.type === 'blackhole'
+              ? 'CONFLUENCE BOOST +300!'
+              : (p.style === 'stl_earth' ? 'ARCH SLINGSHOT +300!' : 'SLINGSHOT +300!');
+            spawnFloatingText(ship.x, ship.y - 16, bonusTag, '#ffd43b');
             playSfx(p.type === 'blackhole' ? 220 : 480, 'sine', 0.32, p.type === 'blackhole' ? 110 : 880, 0.16);
           }
         }
@@ -2425,7 +2557,7 @@
           const titleEl = document.getElementById('bannerTitle');
           titleEl.className = 'modal-title';
           titleEl.textContent = isFullCampaignComplete
-            ? 'SECTOR 10 CLEARED!'
+            ? 'DOWNTOWN STL CLEARED!'
             : (isPractice ? 'PRACTICE CLEARED!' : 'UFO VAPORIZED!');
 
           document.getElementById('bannerSub').textContent =
@@ -2536,6 +2668,9 @@
         ctx.strokeRect(0, 0, VIRT_W, VIRT_H);
       }
 
+      // Faint St. Louis Fleur-de-Lis backdrop watermark
+      drawFleurDeLis(ctx, VIRT_W / 2, VIRT_H * 0.48, 86, '#ffd43b', 0.045);
+
       for (const p of planets) {
         if (p.type === 'blackhole') {
           const bhGrad = ctx.createRadialGradient(p.x, p.py, p.r * 0.7, p.x, p.py, p.r * 3.5);
@@ -2597,7 +2732,7 @@
           const drawSize = sp.width / 2;
           ctx.drawImage(sp, p.x - drawSize / 2, p.py - drawSize / 2, drawSize, drawSize);
 
-          if (p.style === 'terran' || p.style === 'jungle' || p.style === 'neptune' || p.style === 'jupiter') {
+          if (p.style === 'terran' || p.style === 'stl_earth' || p.style === 'jungle' || p.style === 'neptune' || p.style === 'jupiter') {
             ctx.save();
             ctx.beginPath();
             ctx.arc(p.x, p.py, p.r - 1, 0, Math.PI * 2);
@@ -2610,6 +2745,10 @@
             ctx.ellipse(p.r * 0.25, p.r * 0.28, p.r * 0.45, p.r * 0.12, -0.15, 0, Math.PI * 2);
             ctx.fill();
             ctx.restore();
+          }
+
+          if (p.style === 'stl_earth') {
+            drawGatewayArch(ctx, p.x, p.py, p.r);
           }
         }
       }
@@ -2768,6 +2907,11 @@
         ctx.beginPath();
         ctx.arc(t.x, t.y, ship.r * ratio * (t.slow ? 1.15 : 0.78), 0, Math.PI * 2);
         ctx.fill();
+      }
+
+      // St. Louis Pack 280 Launchpad Medallion
+      if (currentDef) {
+        drawStlLaunchpad(ctx, currentDef.ship.x, currentDef.ship.y * VIRT_H);
       }
 
       if (state !== 'WON' && state !== 'GAMEOVER') {
