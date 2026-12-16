@@ -1,0 +1,21 @@
+# Orbital Slingshot analytics — Cloudflare Free
+
+The game and developer.html remain on GitHub Pages. The dashboard loads only aggregate data from a separate Worker; it requires a private dashboard token. The Worker accepts bounded public telemetry from the game origin, but a determined caller can spoof analytics. Do not treat these counts as audited statistics.
+
+## Setup (Cloudflare account required)
+
+1. Sign into Cloudflare on the Free Workers plan. In a local clone of this repository, open a terminal in analytics/. Install Node.js if needed.
+2. Run npx wrangler login, then npx wrangler d1 create orbital-slingshot-analytics. Copy the database_id from the result into wrangler.toml.
+3. Run npx wrangler d1 execute orbital-slingshot-analytics --remote --file=schema.sql.
+4. Run npx wrangler deploy. Copy the HTTPS Worker origin (no trailing slash).
+5. Generate a random private token of at least 32 characters (for example, openssl rand -hex 32). Run npx wrangler secret put DASHBOARD_TOKEN and enter the token when prompted. Keep it in your password manager; never put it in GitHub or chat.
+6. Set window.ORBITAL_ANALYTICS_ENDPOINT in analytics-config.js to the Worker origin, commit the change, and let GitHub Pages deploy.
+7. Open developer.html from the live GitHub Pages site, enter the Worker URL and private token, and Connect. Check that it shows zero visits. In the game, open Settings, opt in to optional playtest stats, and start a level. Refresh the dashboard after 10 seconds.
+
+## Privacy and limitations
+- Opt-in per loaded page, intended for adult playtesters. No advertising or tracking cookies, stable identifiers, email, name, geolocation, or user agent is added to the payload. The hosting provider necessarily processes network requests; disable Worker observability and review provider retention and applicable requirements before collecting data from children.
+- Only daily aggregate rows are retained in D1. No raw event logs or player histories are stored by the app.
+- Visits are not unique people. Reliability is best-effort, particularly for close/navigation, network failure, and blocked requests. No retries on ambiguous writes to avoid double counts.
+- The dashboard data endpoint checks a secret bearer token; the UI itself and the public collector URL are not secrets.
+- If abuse becomes a problem, add provider rate limiting; the collector validates event shape but does not authenticate players. Keep the account on the Free plan if you do not want overage charges.
+- To disable collection globally, blank analytics-config.js and deploy. To delete telemetry, execute DELETE FROM gameplay; against D1 after reviewing the consequences.

@@ -600,6 +600,11 @@
         <span>REDUCED MOTION</span>
         <button class="toggle-btn off" id="reducedMotionToggle">OFF</button>
       </div>
+      <div class="setting-row" style="flex-wrap:wrap;">
+        <span>OPTIONAL PLAYTEST STATS</span>
+        <button class="toggle-btn off" id="analyticsToggle" aria-pressed="false">OFF</button>
+        <p id="analyticsNote" style="font-size:11px;color:#aab8cc;line-height:1.4;width:100%;">Adults: optionally share anonymous gameplay totals for this visit. No names, accounts, cookies, location, or player IDs are collected by game analytics.</p>
+      </div>
       <div class="btn-row" style="margin-top:16px;">
         <button class="arcade-btn primary" id="closeSettingsBtn">Done</button>
       </div>
@@ -608,6 +613,8 @@
 
   <div id="toast">RESULTS COPIED TO CLIPBOARD!</div>
 
+  <script src="analytics-config.js"></script>
+  <script src="analytics.js"></script>
   <script>
   (() => {
     const canvas = document.getElementById('game');
@@ -1730,6 +1737,9 @@
     // =========================================================================
     // 8. GAME STATE & FLOW (Full Campaign vs. Sector Practice Separated)
     // =========================================================================
+    const metrics = window.OrbitalAnalytics || {configured:false,enabled:false,enable(){},run(){},level(){},shot(){},fail(){},restart(){},win(){},campaignComplete(){},gameOver(){},exit(){},tick(){}};
+    const metricMode = () => isPractice ? 'practice' : mode;
+    const metricLevel = () => mode === 'campaign' ? levelIdx + 1 : mode === 'endless' ? Math.min(100,endlessStreak + 1) : 1;
     let screenMode = 'TITLE'; // 'TITLE' | 'PLAYING'
     let paused = false;
     let mode = 'campaign'; // 'campaign' | 'daily' | 'endless'
@@ -1900,6 +1910,7 @@
       resetShip(false);
       updateHud();
       if (screenMode === 'PLAYING') {
+        metrics.level(metricMode(), metricLevel());
         updateGameplayMusic();
         if (mode === 'campaign') {
           const prefix = isPractice ? 'PRACTICE' : 'SECTOR';
@@ -1916,6 +1927,7 @@
       initAudio();
       mode = selectedMode;
       isPractice = (selectedMode === 'campaign' && practice);
+      metrics.run(metricMode());
       screenMode = 'PLAYING';
       paused = false;
       shots = 0;
@@ -1940,6 +1952,7 @@
     }
 
     function returnToTitle() {
+      metrics.exit('title');
       screenMode = 'TITLE';
       paused = false;
       dragging = false;
@@ -1958,6 +1971,7 @@
       updateHud();
       if (endlessProbes <= 0) {
         state = 'GAMEOVER';
+        metrics.gameOver();
         timeScale = 1.0;
         slowMoTimer = 0;
         setTrack('gameover');
@@ -1985,7 +1999,8 @@
       return false;
     }
 
-    function resetShip(consumeEndlessProbe = false) {
+    function resetShip(consumeEndlessProbe = false, reason = 'abort') {
+      if (consumeEndlessProbe && state === 'FLYING') metrics.fail(reason);
       if (mode === 'endless' && consumeEndlessProbe) {
         if (handleEndlessProbeLoss()) return;
       }
@@ -2114,6 +2129,12 @@
 
     function syncSettingsUI() {
       const s = saveData.settings;
+      const aBtn = document.getElementById('analyticsToggle');
+      aBtn.disabled = !metrics.configured;
+      aBtn.textContent = metrics.enabled ? 'ON' : 'OFF';
+      aBtn.classList.toggle('off', !metrics.enabled);
+      aBtn.setAttribute('aria-pressed', String(metrics.enabled));
+      if (!metrics.configured) document.getElementById('analyticsNote').textContent = 'Playtest analytics are not connected.';
       const mBtn = document.getElementById('musicToggle');
       mBtn.textContent = s.musicOn ? 'ON' : 'OFF';
       mBtn.classList.toggle('off', !s.musicOn);
@@ -2159,6 +2180,7 @@
 
     document.getElementById('skipBtn').addEventListener('click', () => {
       if (mode === 'endless' && endlessSkipsLeft > 0 && !endlessFiredInSector && state === 'AIMING' && !paused) {
+        metrics.exit('skip');
         endlessSkipsLeft--;
         endlessSeed = (endlessSeed + 0x9E3779B9) >>> 0;
         shots = 0;
@@ -2201,6 +2223,7 @@
         if (state === 'FLYING') {
           resetShip(true);
         } else {
+          metrics.run('endless');
           endlessStreak = 0;
           endlessProbes = ENDLESS_START_PROBES;
           endlessSkipsLeft = 1;
@@ -2213,6 +2236,7 @@
         return;
       }
 
+      metrics.restart();
       if (mode === 'campaign') {
         shots = 0;
         if (isPractice) {
@@ -2235,6 +2259,13 @@
     });
 
     // Settings controls
+    document.getElementById('analyticsToggle').addEventListener('click', () => {
+      if (!metrics.configured) return;
+      if (!metrics.enabled && !window.confirm('Adults only: share anonymous gameplay totals for this visit? This is optional, and you can turn it off at any time.')) return;
+      metrics.enable(!metrics.enabled);
+      if (metrics.enabled && screenMode === 'PLAYING' && state !== 'WON' && state !== 'GAMEOVER') { metrics.run(metricMode()); metrics.level(metricMode(), metricLevel()); }
+      syncSettingsUI();
+    });
     document.getElementById('musicToggle').addEventListener('click', () => {
       saveData.settings.musicOn = !saveData.settings.musicOn;
       persist(); syncAudioVolumes(); syncSettingsUI();
@@ -2302,6 +2333,7 @@
         displayScore = 0;
       } else {
         if (state === 'GAMEOVER') {
+          metrics.run('endless');
           endlessStreak = 0;
           endlessProbes = ENDLESS_START_PROBES;
           endlessSkipsLeft = 1;
@@ -2358,6 +2390,7 @@
       ship.vy = vel.vy;
       state = 'FLYING';
       shots++;
+      metrics.shot();
       if (mode === 'campaign' && !isPractice) campaignRunShots++;
       if (mode === 'endless') endlessFiredInSector = true;
       updateHud();
@@ -2404,6 +2437,7 @@
 
       if (screenMode !== 'PLAYING' || paused) return;
 
+      if (state === 'AIMING' || state === 'FLYING') metrics.tick(rawDt);
       alien.pulse += rawDt * 4.5;
       if (shake > 0) shake = Math.max(0, shake - rawDt * 30);
       if (flashAlpha > 0) flashAlpha = Math.max(0, flashAlpha - rawDt * 1.9);
@@ -2461,7 +2495,7 @@
             haptic([40, 30, 60]);
             playSfx(p.type === 'blackhole' ? 110 : 145, 'sawtooth', 0.35, 36, 0.25);
             playNoiseBurst(0.28, 0.24, 900);
-            resetShip(true);
+            resetShip(true, p.type === 'blackhole' ? 'blackhole' : 'planet');
             return;
           }
 
@@ -2485,7 +2519,7 @@
             haptic([35, 20, 35]);
             playSfx(160, 'square', 0.22, 52, 0.2);
             playNoiseBurst(0.22, 0.22, 1100);
-            resetShip(true);
+            resetShip(true, 'asteroid');
             return;
           }
         }
@@ -2506,6 +2540,7 @@
           if (shots <= par && ship.closePasses.size >= 1) starsEarned = 3;
           else if (shots <= par + 1) starsEarned = 2;
 
+          metrics.win(shots, starsEarned, levelGain);
           let bonusProbeAwarded = false;
           let isNewBest = false;
 
@@ -2551,6 +2586,7 @@
 
           const isFullCampaignComplete =
             mode === 'campaign' && !isPractice && levelIdx === CAMPAIGN.length - 1 && campaignRunCleared.size === CAMPAIGN.length;
+          if (isFullCampaignComplete) metrics.campaignComplete();
           const isPracticeLast =
             mode === 'campaign' && isPractice && levelIdx === CAMPAIGN.length - 1;
 
@@ -2588,7 +2624,7 @@
         }
 
         if (ship.x < -130 || ship.x > VIRT_W + 130 || ship.y < -130 || ship.y > VIRT_H + 130) {
-          resetShip(true);
+          resetShip(true, 'offscreen');
           return;
         }
       }
